@@ -25,11 +25,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: 22
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
 
       - name: Type-check & run tests
         run: |
@@ -38,15 +42,11 @@ jobs:
 
       - name: Build for GitHub Pages
         env:
-          REPO_NAME: ${{ github.event.repository.name }}
+          VITE_BASE_PATH: "./"
         run: |
-          if [ -f public/CNAME ]; then
-            export VITE_BASE_PATH="/"
-          else
-            export VITE_BASE_PATH="/${REPO_NAME}/"
-          fi
           npm run build
           cp dist/index.html dist/404.html
+          touch dist/.nojekyll
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

@@ -19,6 +19,7 @@ import {
 } from '../utils/whatsapp';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { ProductCard } from '../components/ProductCard';
+import { toAppHref } from '../utils/navigation';
 
 interface HomePageProps {
   config: BusinessConfig;
@@ -107,7 +108,7 @@ export function HomePage({
                 </button>
 
                 <a
-                  href="/contact"
+                  href={toAppHref('/contact')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/contact');
@@ -171,7 +172,7 @@ export function HomePage({
             {CATEGORIES.map((category, index) => (
               <a
                 key={category.id}
-                href={category.route}
+                href={toAppHref(category.route)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(category.route);
@@ -278,7 +279,7 @@ export function HomePage({
               </p>
               <div className="pt-2">
                 <a
-                  href="/about"
+                  href={toAppHref('/about')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/about');
@@ -451,7 +452,7 @@ export function HomePage({
                   <span>Chat on WhatsApp</span>
                 </a>
                 <a
-                  href="/contact"
+                  href={toAppHref('/contact')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/contact');

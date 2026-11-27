@@ -11,6 +11,7 @@ import {
 } from '../utils/catalogueLogic';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { ProductCard } from '../components/ProductCard';
+import { toAppHref } from '../utils/navigation';
 
 interface CategoryPageProps {
   category: CategoryMeta;
@@ -72,7 +73,7 @@ export function CategoryPage({
               return (
                 <a
                   key={dept.id}
-                  href={dept.route}
+                  href={toAppHref(dept.route)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(dept.route);
@@ -97,7 +98,7 @@ export function CategoryPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
           <nav aria-label="Breadcrumb" className="mb-6">
             <a
-              href="/"
+              href={toAppHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
@@ -304,7 +305,7 @@ export function CategoryPage({
             {otherCategories.map((other) => (
               <a
                 key={other.id}
-                href={other.route}
+                href={toAppHref(other.route)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(other.route);

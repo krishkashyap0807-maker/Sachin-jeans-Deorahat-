@@ -7,7 +7,12 @@ import accessoriesImg from '../assets/images/cat_accessories_1794551337004.jpg';
 import furnitureImg from '../assets/images/cat_furniture_1794551336508.jpg';
 import electronicsImg from '../assets/images/cat_electronics_1794551338094.jpg';
 
-export const BRAND_LOGO_URL = `${import.meta.env.BASE_URL}assets/aistudio/Screenshot_2026_1113_115602_2a6be01e.png`;
+import { resolveAssetUrl } from '../utils/catalogueLogic';
+
+export const BRAND_LOGO_URL = resolveAssetUrl(
+  'assets/aistudio/Screenshot_2026_1113_115602_2a6be01e.png',
+  import.meta.env.BASE_URL
+);
 
 export const SHOWROOM_MEDIA = {
   heroShowroom: heroShowroomImg,

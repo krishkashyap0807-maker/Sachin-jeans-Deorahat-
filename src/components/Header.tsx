@@ -5,6 +5,7 @@ import { BRAND_LOGO_URL } from '../data/media';
 import type { PageRoute } from '../utils/catalogueLogic';
 import type { BusinessConfig } from '../config/businessConfig';
 import { buildWhatsAppGeneralUrl } from '../utils/whatsapp';
+import { toAppHref } from '../utils/navigation';
 
 interface HeaderProps {
   currentRoute: PageRoute;
@@ -73,7 +74,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Lockup */}
         <a
-          href="/"
+          href={toAppHref('/')}
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('/');
@@ -97,7 +98,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
           className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#5A544E]"
         >
           <a
-            href="/"
+            href={toAppHref('/')}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('/');
@@ -141,7 +142,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
                 {CATEGORIES.map((category) => (
                   <a
                     key={category.id}
-                    href={category.route}
+                    href={toAppHref(category.route)}
                     role="menuitem"
                     onClick={(e) => {
                       e.preventDefault();
@@ -161,7 +162,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
           </div>
 
           <a
-            href="/about"
+            href={toAppHref('/about')}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('/about');
@@ -176,7 +177,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
           </a>
 
           <a
-            href="/contact"
+            href={toAppHref('/contact')}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('/contact');
@@ -229,7 +230,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
         >
           <div className="space-y-1">
             <a
-              href="/"
+              href={toAppHref('/')}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('/');
@@ -243,7 +244,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
               Home
             </a>
             <a
-              href="/about"
+              href={toAppHref('/about')}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('/about');
@@ -257,7 +258,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
               About Us
             </a>
             <a
-              href="/contact"
+              href={toAppHref('/contact')}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('/contact');
@@ -280,7 +281,7 @@ export function Header({ currentRoute, onNavigate, config }: HeaderProps) {
               {CATEGORIES.map((category) => (
                 <a
                   key={category.id}
-                  href={category.route}
+                  href={toAppHref(category.route)}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick(category.route);

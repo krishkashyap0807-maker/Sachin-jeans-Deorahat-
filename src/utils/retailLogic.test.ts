@@ -15,10 +15,14 @@ import {
   sanitizePhoneForWhatsApp,
 } from './whatsapp';
 import {
+  buildNavigationHref,
   buildRoutePath,
   filterProducts,
   getFeaturedProducts,
   normalizePathname,
+  resolveAssetUrl,
+  resolveRouteFromLocation,
+  shouldUseHashRouting,
   stripBasePath,
   validateEnquiryForm,
   validateStoreSettings,
@@ -219,5 +223,41 @@ test('buildGoogleMapsUrl builds encoded search URL', () => {
   assert.equal(
     url,
     'https://www.google.com/maps/search/?api=1&query=Gol%20Bazar%2C%20Devarhat'
+  );
+});
+
+test('GitHub Pages hash routing and relative asset resolution work cleanly', () => {
+  assert.equal(shouldUseHashRouting('./', 'localhost', 'http:'), true);
+  assert.equal(shouldUseHashRouting('/', 'username.github.io', 'https:'), true);
+  assert.equal(shouldUseHashRouting('/', 'localhost', 'http:'), false);
+
+  assert.equal(
+    resolveRouteFromLocation('/sachin-jeans-furniture/', '#/mens-fashion', './'),
+    '/mens-fashion'
+  );
+  assert.equal(
+    resolveRouteFromLocation('/sachin-jeans-furniture/', '#/', './'),
+    '/'
+  );
+  assert.equal(
+    resolveRouteFromLocation('/contact', '', '/'),
+    '/contact'
+  );
+
+  assert.equal(buildNavigationHref('/furniture', './', true), '#/furniture');
+  assert.equal(buildNavigationHref('/', './', true), '#/');
+  assert.equal(buildNavigationHref('/about', '/', false), '/about');
+
+  assert.equal(
+    resolveAssetUrl('business-config.json', './'),
+    './business-config.json'
+  );
+  assert.equal(
+    resolveAssetUrl('/assets/aistudio/logo.png', './'),
+    './assets/aistudio/logo.png'
+  );
+  assert.equal(
+    resolveAssetUrl('business-config.json', '/sachin-jeans-furniture/'),
+    '/sachin-jeans-furniture/business-config.json'
   );
 });

@@ -9,6 +9,7 @@ import {
 } from '../config/businessConfig';
 import type { PageRoute } from '../utils/catalogueLogic';
 import { buildGoogleMapsUrl, buildWhatsAppGeneralUrl } from '../utils/whatsapp';
+import { toAppHref } from '../utils/navigation';
 
 interface FooterProps {
   onNavigate: (route: PageRoute) => void;
@@ -66,7 +67,7 @@ export function Footer({ onNavigate, config, onOpenSettings }: FooterProps) {
               {CATEGORIES.map((category) => (
                 <li key={category.id}>
                   <a
-                    href={category.route}
+                    href={toAppHref(category.route)}
                     onClick={(e) => handleNav(e, category.route)}
                     className="hover:text-[#D4AF6A] transition-colors"
                   >
@@ -85,7 +86,7 @@ export function Footer({ onNavigate, config, onOpenSettings }: FooterProps) {
             <ul className="space-y-2.5 text-sm text-[#CFC8BE]">
               <li>
                 <a
-                  href="/"
+                  href={toAppHref('/')}
                   onClick={(e) => handleNav(e, '/')}
                   className="hover:text-[#D4AF6A] transition-colors"
                 >
@@ -94,7 +95,7 @@ export function Footer({ onNavigate, config, onOpenSettings }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/about"
+                  href={toAppHref('/about')}
                   onClick={(e) => handleNav(e, '/about')}
                   className="hover:text-[#D4AF6A] transition-colors"
                 >
@@ -103,7 +104,7 @@ export function Footer({ onNavigate, config, onOpenSettings }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/contact"
+                  href={toAppHref('/contact')}
                   onClick={(e) => handleNav(e, '/contact')}
                   className="hover:text-[#D4AF6A] transition-colors"
                 >

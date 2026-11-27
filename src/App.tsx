@@ -8,12 +8,14 @@ import {
 } from './config/businessConfig';
 import { CATEGORIES } from './data/catalogue';
 import {
-  buildRoutePath,
+  buildNavigationHref,
   getCategoryByRoute,
-  stripBasePath,
+  resolveAssetUrl,
+  resolveRouteFromLocation,
   type PageRoute,
   type ProductItem,
 } from './utils/catalogueLogic';
+import { isHashRoutingActive } from './utils/navigation';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ProductModal } from './components/ProductModal';
@@ -41,7 +43,9 @@ function loadInitialBusinessConfig(): BusinessConfig {
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(() =>
-    typeof window !== 'undefined' ? stripBasePath(window.location.pathname, BASE_URL) : '/'
+    typeof window !== 'undefined'
+      ? resolveRouteFromLocation(window.location.pathname, window.location.hash, BASE_URL)
+      : '/'
   );
   const [baseFileConfig, setBaseFileConfig] = useState<BusinessConfig>(DEFAULT_BUSINESS_CONFIG);
   const [config, setConfig] = useState<BusinessConfig>(loadInitialBusinessConfig);
@@ -51,7 +55,7 @@ export default function App() {
   // Load editable public/business-config.json without requiring code edits
   useEffect(() => {
     let active = true;
-    fetch(`${BASE_URL}business-config.json`, { cache: 'no-store' })
+    fetch(resolveAssetUrl('business-config.json', BASE_URL), { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((json: Partial<EditableBusinessFields> | null) => {
         if (!active || !json) return;
@@ -71,20 +75,31 @@ export default function App() {
   const navigate = useCallback((route: PageRoute) => {
     setCurrentRoute(route);
     if (typeof window !== 'undefined') {
-      const targetPath = buildRoutePath(route, BASE_URL);
-      if (window.location.pathname !== targetPath) {
-        window.history.pushState({}, '', targetPath);
+      const useHash = isHashRoutingActive();
+      const targetHref = buildNavigationHref(route, BASE_URL, useHash);
+      if (useHash) {
+        if (window.location.hash !== targetHref) {
+          window.location.hash = targetHref;
+        }
+      } else if (window.location.pathname !== targetHref) {
+        window.history.pushState({}, '', targetHref);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentRoute(stripBasePath(window.location.pathname, BASE_URL));
+    const syncRoute = () => {
+      setCurrentRoute(
+        resolveRouteFromLocation(window.location.pathname, window.location.hash, BASE_URL)
+      );
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
   // Update document title & description dynamically per route for SEO & browser tabs

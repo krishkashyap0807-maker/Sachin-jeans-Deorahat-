@@ -5,6 +5,7 @@ import type { BusinessConfig } from '../config/businessConfig';
 import type { PageRoute } from '../utils/catalogueLogic';
 import { buildWhatsAppGeneralUrl } from '../utils/whatsapp';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { toAppHref } from '../utils/navigation';
 
 interface AboutPageProps {
   config: BusinessConfig;
@@ -89,7 +90,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
                 </div>
                 <div className="mt-5 pt-4 border-t border-[#EFECE6]">
                   <a
-                    href={cat.route}
+                    href={toAppHref(cat.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(cat.route);
@@ -127,7 +128,7 @@ export function AboutPage({ config, onNavigate }: AboutPageProps) {
               <span>Enquire on WhatsApp</span>
             </a>
             <a
-              href="/contact"
+              href={toAppHref('/contact')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/contact');

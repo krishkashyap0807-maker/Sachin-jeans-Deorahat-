@@ -75,7 +75,7 @@ export function normalizePathname(pathname: string): PageRoute {
 
 export function stripBasePath(pathname: string, baseUrl = '/'): PageRoute {
   const normalizedBase = baseUrl.replace(/\/+$/, '');
-  if (!normalizedBase || normalizedBase === '/') {
+  if (!normalizedBase || normalizedBase === '/' || normalizedBase === '.') {
     return normalizePathname(pathname);
   }
   if (pathname === normalizedBase || pathname === `${normalizedBase}/`) {
@@ -89,10 +89,62 @@ export function stripBasePath(pathname: string, baseUrl = '/'): PageRoute {
 
 export function buildRoutePath(route: PageRoute, baseUrl = '/'): string {
   const normalizedBase = baseUrl.replace(/\/+$/, '');
-  if (!normalizedBase || normalizedBase === '/') {
+  if (!normalizedBase || normalizedBase === '/' || normalizedBase === '.') {
     return route;
   }
   return route === '/' ? `${normalizedBase}/` : `${normalizedBase}${route}`;
+}
+
+export function shouldUseHashRouting(baseUrl = '/', hostname = '', protocol = 'https:'): boolean {
+  const trimmedBase = baseUrl.trim();
+  if (trimmedBase === './' || trimmedBase === '.') {
+    return true;
+  }
+  if (protocol === 'file:') {
+    return true;
+  }
+  if (hostname.toLowerCase().endsWith('.github.io')) {
+    return true;
+  }
+  return false;
+}
+
+export function resolveRouteFromLocation(
+  pathname: string,
+  hash = '',
+  baseUrl = '/'
+): PageRoute {
+  const trimmedHash = hash.trim();
+  if (trimmedHash.startsWith('#/')) {
+    return normalizePathname(trimmedHash.slice(1));
+  }
+  if (trimmedHash === '#' || trimmedHash === '#/') {
+    return '/';
+  }
+  return stripBasePath(pathname, baseUrl);
+}
+
+export function buildNavigationHref(
+  route: PageRoute,
+  baseUrl = '/',
+  useHash = false
+): string {
+  if (useHash) {
+    return route === '/' ? '#/' : `#${route}`;
+  }
+  return buildRoutePath(route, baseUrl);
+}
+
+export function resolveAssetUrl(relativePath: string, baseUrl = '/'): string {
+  const cleanAsset = relativePath.replace(/^\/+/, '');
+  if (!baseUrl || baseUrl === '/') {
+    return `/${cleanAsset}`;
+  }
+  if (baseUrl === './' || baseUrl === '.') {
+    return `./${cleanAsset}`;
+  }
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  return `${normalizedBase}${cleanAsset}`;
 }
 
 export interface FilterCriteria {
